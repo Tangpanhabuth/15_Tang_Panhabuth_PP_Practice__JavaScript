@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone number</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    
+ <div class="bg-slate-200 rounded-2xl border border-black max-w-[500px] mx-auto p-8 h-[250px] mt-10 ">
+
+    <h1 class="font-bold text-2xl text-center text-red-500 "> Please Enter Phone Number</h1>
+    <input placeholder="+855-123-456-78" id="phoneNumber" type="text" class="block mx-auto mt-10 w-[250px] py-3 px-4 rounded-2xl text-center border border-gray-400" >
+</div>
+
+<div class="m-auto w-fit mt-10 ">
+
+    <button onclick="submit()" class="bg-green-200 rounded-2xl text-black font-bold py-4 px-6 hover:bg-green-600 hover:text-white">Submit</button>
+    <button id="clearBtn" class="ml-5 bg-red-200 rounded-2xl text-black font-bold py-4 px-6 hover:bg-red-600 hover:text-white">Clear</button>
+        
+</div>
+
+<script>
+let clearBtn = document.getElementById("clearBtn");
+let phone = document.getElementById("phoneNumber");
+
+const numRegex =  /^(\+855-)?\d{3}-\d{3}-\d{2}$/;
+
+function submit(){
+let phoneValue = phone.value.trim();
+
+ if(!numRegex.test(phoneValue)){
+        alert("Invalid phone number");
+        return;
+    }
+    alert("Phone number: " + phoneValue);
+    
+}
+
+clearBtn.addEventListener("click", function(){
+    phone.value = "";
+});
+
+</script>
+
+</body>
+</html>
+
+
